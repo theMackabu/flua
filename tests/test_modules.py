@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from flua_targets import BUILD, ROOT, available
 
 HOST = (BUILD / "host").read_text().strip()
-CLI = ROOT / "flua"
+CLI = BUILD / "flua"
 REF = BUILD / "lua55"
 
 

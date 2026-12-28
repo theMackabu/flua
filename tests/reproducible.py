@@ -94,7 +94,7 @@ def main():
             for path in sorted(work.glob("*.lua")):
                 subprocess.run(
                     [
-                        ROOT / "flua",
+                        BUILD / "flua",
                         "--target=" + target,
                         "-" + options.opt,
                         path.name,

@@ -1,7 +1,7 @@
 # Distribute a compiler
 
 Copy `build/flua` to another machine of the same OS and architecture. The binary contains
-the compiler, Lua headers for C extensions, the profile reader and third-party notices.
+the compiler, Lua headers for C extensions, the profile reader and license notices for FLua and its dependencies.
 Native builds and profile commands work with an empty `PATH`. Use `flua --licenses` to read the notices.
 To install the configured compilers and license files under the Meson prefix, run `meson install -C build`.
 

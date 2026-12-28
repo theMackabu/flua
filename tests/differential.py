@@ -43,7 +43,7 @@ def check(source, label, arguments=(), options=(), data=None):
         ).stdout
         for target in TARGETS:
             for opt in ("-O0", "-O3"):
-                driver = ROOT / "flua"
+                driver = BUILD / "flua"
                 flags = ["--target=" + target, opt, *options, path]
                 args = [driver, "run", *flags, "--", *arguments]
                 if target in IMAGES and target != HOST:

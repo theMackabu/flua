@@ -57,12 +57,12 @@ void Command::parse(int argc, char **argv) {
     };
     if (arg == "--licenses") {
       static const char notices[] = {
-#embed "../../FTLC-LICENSE"
-        ,
-        '\n',
-#embed "../../LUA-LICENSE"
-        ,
-        '\n',
+#embed "../../LICENSE.txt"
+        , '\n',
+#embed "../../vendor/license/FTLC-LICENSE"
+        , '\n',
+#embed "../../vendor/license/LUA-LICENSE"
+        , '\n',
 #embed "YYJSON-LICENSE"
       };
       std::fwrite(notices, 1, sizeof notices, stdout);

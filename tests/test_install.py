@@ -1,45 +1,26 @@
 import json
-import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from flua_targets import BUILD, ROOT, available
 
 
 class Installation(unittest.TestCase):
-    def test_unbuilt_checkout(self):
-        with tempfile.TemporaryDirectory(prefix="flua unbuilt ") as tmp:
-            root = Path(tmp)
-            override = patch.dict(os.environ, FLUA_BUILD_DIR=str(root / "build"))
-            override.start()
-            self.addCleanup(override.stop)
-            (root / "tools").mkdir()
-            (root / "src/cli").mkdir(parents=True)
-            for name in (
-                "flua",
-                "meson.build",
-                "src/cli/help.txt",
-                "tools/targets.txt",
-            ):
-                shutil.copy2(ROOT / name, root / name)
-            cli = root / "flua"
-            self.assertIn(
-                b"--list-targets", subprocess.check_output([cli, "--help"], timeout=10)
-            )
-            listing = subprocess.check_output([cli, "--list-targets"], timeout=10)
-            self.assertIn(b"build with Meson", listing)
-            result = subprocess.run(
-                [cli, "--version"], capture_output=True, check=False, timeout=10
-            )
-            self.assertEqual(result.returncode, 2)
-            self.assertEqual(result.stdout, b"")
-            self.assertIn(b"meson setup", result.stderr)
+    def test_license_notices(self):
+        notices = subprocess.check_output([BUILD / "flua", "--licenses"], timeout=10)
+        for path in (
+            ROOT / "LICENSE.txt",
+            ROOT / "vendor/license/FTLC-LICENSE",
+            ROOT / "vendor/license/LUA-LICENSE",
+            BUILD / "YYJSON-LICENSE",
+        ):
+            with self.subTest(notice=path.name):
+                self.assertIn(path.read_bytes(), notices)
 
     def test_standalone(self):
         with tempfile.TemporaryDirectory(prefix="flua standalone ") as tmp:
@@ -54,6 +35,7 @@ class Installation(unittest.TestCase):
                     [cli, *args], cwd=tmp, env=env, timeout=30
                 )
 
+            self.assertIn(b"--list-targets", run("--help"))
             self.assertIn(host.encode(), run("--version"))
             targets = dict(
                 line.split("\t") for line in run("--list-targets").decode().splitlines()
@@ -93,7 +75,7 @@ class Installation(unittest.TestCase):
                 run("run", "--profile-use", trace, source, "--", "12"), profile.stdout
             )
             trace.unlink()
-            self.assertIn(b"YaoYuan", run("--licenses"))
+            self.assertIn((ROOT / "LICENSE.txt").read_bytes(), run("--licenses"))
             self.assertEqual(list(root.iterdir()), [cli])
 
             if available("wasm32-wasi"):
@@ -121,6 +103,7 @@ class Installation(unittest.TestCase):
                 timeout=10,
             )
             self.assertEqual(result.returncode, 2)
+            self.assertIn(b"meson setup", result.stderr)
             self.assertIn(f"-Dtargets={host},wasm32-wasi".encode(), result.stderr)
 
     def test_meson_install(self):
@@ -184,6 +167,15 @@ class Installation(unittest.TestCase):
             share = moved / "share/flua"
             cli = moved / "bin/flua"
             self.assertTrue(cli.resolve().is_relative_to(moved.resolve()))
+            notices = subprocess.check_output([cli, "--licenses"], cwd=work, timeout=10)
+            for name in (
+                "LICENSE.txt",
+                "FTLC-LICENSE",
+                "LUA-LICENSE",
+                "YYJSON-LICENSE",
+            ):
+                with self.subTest(notice=name):
+                    self.assertIn((share / name).read_bytes(), notices)
             manifest = json.loads((share / "manifest.json").read_text())
             listing = subprocess.check_output([cli, "--list-targets"], text=True)
             targets = dict(line.split("\t") for line in listing.splitlines())
@@ -196,7 +188,7 @@ class Installation(unittest.TestCase):
                 [
                     line.split("\t")[0]
                     for line in subprocess.check_output(
-                        [ROOT / "flua", "--list-targets"], text=True
+                        [BUILD / "flua", "--list-targets"], text=True
                     ).splitlines()
                 ],
             )

@@ -56,7 +56,7 @@ def assemble(dest, build, host, targets, examples):
 
     binaries = dest / "bin"
     share = dest / "share/flua"
-    for src, dst in [(build / "flua", binaries), (ROOT / "LUA-LICENSE", share)]:
+    for src, dst in [(build / "flua", binaries), (ROOT / "LICENSE.txt", share)]:
         dst.parent.mkdir(parents=True, exist_ok=True)
         directory(src).rename(dst)
     revision = (build / "revision").read_text().strip()
@@ -77,7 +77,7 @@ def assemble(dest, build, host, targets, examples):
         "Keep optional flua-TARGET binaries next to it for cross-compilation. "
         "Running WASI modules needs Node with WASI support.\n\n"
         "\x60\x60\x60sh\n./bin/flua --list-targets\n./bin/flua -e \x27print(6*7)\x27\n\x60\x60\x60\n\n"
-        "Third-party license information and the build manifest are in \x60share/flua\x60.\n"
+        "Licenses and the build manifest are in \x60share/flua\x60.\n"
     )
 
 

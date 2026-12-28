@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from flua_targets import BUILD, IMAGE_VARIABLES, ROOT, TARGETS
+from flua_targets import BUILD, IMAGE_VARIABLES, TARGETS
 
 HOST = (BUILD / "host").read_text().strip()
 REF = Path(os.environ.get("FLUA_REFERENCE", BUILD / "lua55")).resolve()
@@ -1611,7 +1611,7 @@ def run_case(index, options):
                     if name in ("scripts", "conditional", "script_errors"):
                         flags = [*flags, "--bundle-loads"]
                     flags = ["--target=" + options.target, "-" + opt, *flags, src]
-                    runner = ROOT / "flua"
+                    runner = BUILD / "flua"
                     command = [runner, "run", *flags, "--", *args]
                     if options.target.endswith("-linux") and options.target != HOST:
                         var = IMAGE_VARIABLES[options.target]

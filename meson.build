@@ -73,7 +73,8 @@ foreach t : targets
 endforeach
 
 install_data(json.get_variable('license_file'), rename: 'YYJSON-LICENSE', install_dir: share, install_tag: 'flua')
-install_data('FTLC-LICENSE', 'LUA-LICENSE', install_dir: share, install_tag: 'flua')
+install_data('LICENSE.txt', install_dir: share, install_tag: 'flua')
+install_subdir('vendor/license', strip_directory: true, install_dir: share, install_tag: 'flua')
 
 if machine == native
   if native in targets

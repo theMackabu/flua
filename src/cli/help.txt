@@ -38,7 +38,7 @@ Usage: flua [build|run|check] [options] (source.lua | - | -e CODE) [-- args...]
   -S, --emit-asm            show native disassembly or WebAssembly text
   --emit-ir                 show specialized FTLC IR before optimization
   --emit-opt-ir             show surviving functions after optimization
-  --licenses                print bundled third-party notices
+  --licenses                print FLua and third-party licenses
   --version                 print FLua, Lua and FTLC versions
 
 The default target is the host. With no subcommand, files build by default. Stdin and -e run by default.

@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from flua_targets import BUILD, ROOT, available
 
 HOST = (BUILD / "host").read_text().strip()
-CLI = ROOT / "flua"
+CLI = BUILD / "flua"
 REF = BUILD / "lua55"
 FIXTURES = ROOT / "tests/fixtures"
 
@@ -42,9 +42,9 @@ class CompilerTests(unittest.TestCase):
         version = self.invoke(CLI, "--version").stdout
         self.assertIn(HOST, version)
         self.assertEqual(
-            self.invoke(BUILD / "flua", "--target=native", "--version").stdout, version
+            self.invoke(CLI, "--target=native", "--version").stdout, version
         )
-        result = self.invoke(BUILD / "flua", "--target=native", "-e", "print(6*7)")
+        result = self.invoke(CLI, "--target=native", "-e", "print(6*7)")
         self.assertEqual(result.stdout, "42\n")
 
     def test_fib_standalone(self):

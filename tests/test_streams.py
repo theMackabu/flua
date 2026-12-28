@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from flua_targets import BUILD, ROOT
 
-CLI = ROOT / "flua"
+CLI = BUILD / "flua"
 LUA = BUILD / "lua55"
 WORDS = ROOT / "tests/fixtures/streams/words.lua"
 METRICS = ROOT / "tests/fixtures/streams/metrics.lua"
