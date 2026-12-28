@@ -1,0 +1,15 @@
+local function describe(x)
+    local s = utf8.char(955) .. x:upper()
+    local t = table.pack(utf8.len(s), s:byte(-1), math.ceil(#s/2))
+    table.sort(t)
+    return table.concat(t, "/"), string.format("%q", s)
+end
+local co = coroutine.wrap(function()
+    coroutine.yield(describe(arg[1] or "ok"))
+    return "done"
+end)
+print(co())
+print(co())
+math.randomseed(12345, 6789)
+print(math.random(1,1000), math.type(1.0), math.tointeger("4"))
+print(type(os.time), type(utf8.codes), type(table.create), "12"+1)

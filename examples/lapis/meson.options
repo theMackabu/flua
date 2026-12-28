@@ -1,0 +1,2 @@
+option('flua', type: 'string', value: 'flua', description: 'FLua executable on PATH or an absolute path')
+option('target', type: 'combo', choices: ['native', 'a64-linux', 'a64-macos', 'x64-linux'], description: 'FLua output target')

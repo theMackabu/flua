@@ -1,0 +1,15 @@
+local s=require "string"
+local utf=require "utf8"
+print(s==string,utf==utf8,s.char==s.byte,s.char==string.char)
+local zero=s.char(0,65,66,67,0)
+print(#zero,s.len(zero),s.byte(zero,1,-1))
+print(s.format("%s %d %x %q %.2f","hello",42,255,"a\nb",1.25))
+print(("AbC"):upper(),("AbC"):lower(),("abcd"):sub(2,-2))
+print(("ab"):rep(3,"!"),s.reverse("a\0b"),s.byte("",1))
+print(s.find("abc-xyz","-",1,true))
+print(s.find("abc","bc"),s.find("abc","missing"))
+print(utf.len("αβλ"),utf.offset("αβλ",2))
+print(utf.char(65,0x3bb,0x1f603), utf.codepoint("αβλ",1,-1))
+print(utf.len("\xff"),utf.len("x\xff"))
+local packed=s.pack(">I4i2c3",0xabcdef,-7,"abc")
+print(#packed,s.packsize(">I4i2c3"),s.unpack(">I4i2c3",packed))

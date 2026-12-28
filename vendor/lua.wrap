@@ -1,0 +1,6 @@
+[wrap-git]
+directory = lua
+url = https://github.com/lua/lua.git
+revision = 7579fc9d7ed90240487251dfb69168f8e64e9294
+depth = 1
+patch_directory = lua

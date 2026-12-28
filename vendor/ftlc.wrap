@@ -1,0 +1,6 @@
+[wrap-git]
+directory = ftlc
+url = https://github.com/theMackabu/ftlc.git
+revision = ea919b4243754e44ac5e76fa602f02e7f1e78296
+depth = 1
+patch_directory = ftlc

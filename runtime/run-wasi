@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+flags=(--disable-warning=ExperimentalWarning)
+stack_kib=$(ulimit -s)
+if [[ $stack_kib == unlimited || ( $stack_kib =~ ^[0-9]+$ && $stack_kib -ge 4096 ) ]]; then
+  flags+=(--stack-size=2048)
+fi
+exec node "${flags[@]}" "${0%/*}/wasi.cjs" "$@"

@@ -1,0 +1,7 @@
+option('targets', type: 'array', value: ['native'], description: 'Output backends from tools/targets.txt, native or all')
+option('compiler_host', type: 'string', value: 'native', description: 'Machine on which the generated FLua compiler will run')
+option('internal', type: 'boolean', value: false, description: 'Also build drivers with the Lua test library')
+option('ftlc_source', type: 'string', value: '', description: 'FTLC source checkout, overriding the pinned revision')
+option('ftlc_seed', type: 'string', value: '', description: 'Existing native FTLC compiler to use as the seed')
+option('bootstrap', type: 'boolean', value: false, description: 'Build and verify FTLC from source even when a seed is available')
+option('extended_tests', type: 'boolean', value: false, description: 'Run differential and generated Lua programs as part of meson test')

@@ -1,0 +1,6 @@
+local n = math.tointeger(arg[1]) or dofile("defaults.lua")
+local up = assert(loadfile("worker.lua", "t", {step=1}))(n)
+local down = assert(loadfile("worker.lua", "t", {step=-1}))(n)
+local twice = assert(load("return (...) * 2", "=twice"))
+print(up(n), down(n), twice(n))
+print(up(n), down(n), twice(n))

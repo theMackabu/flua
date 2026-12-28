@@ -1,0 +1,6 @@
+[wrap-file]
+directory = lsqlite3_v097
+source_url = https://lua.sqlite.org/home/zip/lsqlite3_v097.zip?uuid=v0.9.7
+source_filename = lsqlite3_v097.zip
+source_hash = de690611e248daceebe85ffeca99899a0fbdac92b91bd7ede11dac66eb290a9a
+patch_directory = sources

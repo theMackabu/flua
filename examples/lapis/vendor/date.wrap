@@ -1,0 +1,6 @@
+[wrap-file]
+directory = date-version_2.2.1
+source_url = https://codeload.github.com/Tieske/date/tar.gz/refs/tags/version_2.2.1
+source_filename = date-version_2.2.1.tar.gz
+source_hash = 2c6a21fbc30191c94a40549cb8dda2623c3a4457ae92370b0e6be827ea6845b0
+patch_directory = sources

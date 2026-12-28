@@ -1,0 +1,51 @@
+Usage: flua [build|run|check] [options] (source.lua | - | -e CODE) [-- args...]
+
+  -o FILE                   write the result to FILE, or - for stdout
+  -O0, -O3, -Os             no optimization, speed (default), or size
+  -e CODE                   compile Lua source given on the command line
+  -                         read Lua source from stdin
+  --target=TARGET           choose native (default) or a listed backend
+  --list-targets            show which target compilers are installed
+  --docker-image IMAGE      run a Linux target in a local offline image
+  --dir DIR                 expose DIR as . to a WASI run
+  --env NAME=VALUE          set a variable for a WASI run (repeatable)
+  --bundle                  follow literal require calls from the entry file
+  --bundle-loads            precompile literal load, loadfile and dofile calls
+  --embed-file NAME=FILE    embed a Lua script for loadfile or dofile
+  -I DIR, --module-dir DIR  add a module search root and enable --bundle
+  --module NAME=FILE        include an explicit Lua module (repeatable)
+  --c-module NAME=FILE      statically link a Lua C module from source
+  --c-source FILE           add another C translation unit (repeatable)
+  --c-include DIR           add a C include directory (repeatable)
+  -DNAME[=VALUE]            define a macro in the C module sources
+  -fdefer-ts                enable FTLC deferred statements for C modules
+  --list-modules            list included modules, files and prototype ranges
+  --strip                   omit debug information from serialized chunks
+  --list-bytecode           list Lua 5.5 instructions for each function
+  --emit-bytecode           write one Lua 5.5 binary chunk (default a.luac)
+  --from-bytecode           accept a trusted Lua 5.5 binary chunk
+  --aot-only                disable the interpreter for runtime-loaded code
+  --compat                  always include Lua and its runtime loader
+  --no-runtime              require proof that the Lua runtime can be omitted
+  --report-json             describe analysis, per-function guards and modules
+  --size-report             build a temporary image and explain its size
+  --stats                   print JSON build timing and size data to stderr
+  --symbols                 include target symbols for native profiling
+  --profile                 emit JSON guard counts and numeric type samples on exit
+  --profile-use FILE        prefer observed signatures from a profile (repeatable)
+  --profile-report FILE     summarize a run with source names (repeatable)
+  --explain-runtime         show runtime selection and guarded native entries
+  -S, --emit-asm            show native disassembly or WebAssembly text
+  --emit-ir                 show specialized FTLC IR before optimization
+  --emit-opt-ir             show surviving functions after optimization
+  --licenses                print bundled third-party notices
+  --version                 print FLua, Lua and FTLC versions
+
+The default target is the host. With no subcommand, files build by default. Stdin and -e run by default.
+Examples:
+  flua run main.lua
+  flua -e 'print(6 * 7)'
+  flua check --bundle main.lua
+  flua --bundle -O3 main.lua -o app
+  flua --emit-ir -e 'print(6 * 7)'
+  flua --target=wasm32-wasi main.lua -o main.wasm

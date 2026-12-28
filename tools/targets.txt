@@ -1,0 +1,6 @@
+a64-macos      A64         MACOS     Darwin-arm64                -              -
+a64-linux      A64         LINUX     Linux-aarch64,Linux-arm64   linux/arm64    FLUA_ARM_LINUX_IMAGE
+x64-linux      X64         LINUX     Linux-x86_64                linux/amd64    FLUA_LINUX_IMAGE
+x64-windows    X64         WINDOWS   -                           -              -
+wasm32-wasi    WASM32      WASI      -                           -              -
+wasm64-wasi    WASM64      WASI      -                           -              -

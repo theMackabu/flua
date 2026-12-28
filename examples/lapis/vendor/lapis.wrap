@@ -1,0 +1,6 @@
+[wrap-file]
+directory = lapis-1.20.0
+source_url = https://codeload.github.com/leafo/lapis/tar.gz/refs/tags/v1.20.0
+source_filename = lapis-1.20.0.tar.gz
+source_hash = e245eb7e5ec8f239557bdc0f384ea97a5f32a2c53fbce07f00b7e1f04fcd1ccf
+patch_directory = sources

@@ -1,0 +1,16 @@
+#pragma once
+
+namespace Flua::Cli {
+inline constexpr const char* host = "@HOST@";
+inline constexpr const char* primary = "@PRIMARY@";
+inline constexpr const char* revision = "@REVISION@";
+inline constexpr const char* lua_version = "@LUA@";
+inline constexpr const char* version = "@VERSION@";
+
+struct Target {
+    const char* name;
+    const char* platform;
+};
+inline constexpr Target catalog[] = {
+@CATALOG@};
+}
