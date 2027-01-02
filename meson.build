@@ -25,7 +25,7 @@ endforeach
 configure_file(input: unity_src, output: 'ftlc-unity.inc',
   command: [helper, 'backend', '@INPUT@', '@OUTPUT@'])
 runtime_gen = [python, files('tools/runtime.py')]
-runtime_deps = files('runtime/aot.c', 'tools/build_support.py')
+runtime_deps = files('runtime/aot.c', 'runtime/sort.c', 'runtime/pattern.c', 'tools/build_support.py')
 runtime = custom_target('lua-runtime', output: ['lua-runtime.c', 'library-fields.inc'],
   command: [runtime_gen, '@OUTPUT0@', '@DEPFILE@'], depfile: 'lua-runtime.d',
   depend_files: runtime_deps)

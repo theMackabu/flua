@@ -99,7 +99,8 @@ int Emitter::array_block(const BCProto &p, int pc, int end, const Vec<BB *> &blo
 
 void Emitter::proto(const BCProto &p, LoopRegions &regions, bool synchronous, bool speed) {
   constexpr size_t inline_budget = 48;
-  Vec<Node *> array_helpers;
+  constexpr int small_function = 16;
+  Vec<Node *> inline_calls;
   int loop_end = 0, scanned = 0;
   auto blocks = entries(args[2], p.count, synchronous ? &p : nullptr);
   auto target = [&](int pos) -> BB * {
@@ -117,9 +118,11 @@ void Emitter::proto(const BCProto &p, LoopRegions &regions, bool synchronous, bo
     if (name == "FORPREP" || name == "TFORPREP" || op.loop_end) regions.emit(pc, *this, blocks);
     if (op.loop_end > loop_end) loop_end = op.loop_end;
     if (name == "FORPREP" || name == "TFORPREP") loop_end = std::max(loop_end, pc + 1 + op.bx);
-    if (speed && synchronous && pc < loop_end && pc >= scanned && array_helpers.size() < inline_budget)
-      scanned = array_block(p, pc, std::min(loop_end, p.count), blocks, array_helpers);
+    if (speed && synchronous && pc < loop_end && pc >= scanned && inline_calls.size() < inline_budget)
+      scanned = array_block(p, pc, std::min(loop_end, p.count), blocks, inline_calls);
     auto *next = operation(op, pc);
+    if (speed && p.count <= small_function && (name == "LT" || name == "LE" || name == "EQ"))
+      inline_calls.push_back(next);
     auto jump = [&](int pos) { b().branch(nullptr, target(pos)); };
     auto cond = [&](int first, int other) {
       if (first == other) {
@@ -156,7 +159,7 @@ void Emitter::proto(const BCProto &p, LoopRegions &regions, bool synchronous, bo
       cond(pc + 1, pc + 2);
     } else jump(pc + 1);
   }
-  if (!array_helpers.empty()) IR::inline_call_sites(f, array_helpers);
+  if (!inline_calls.empty()) IR::inline_call_sites(f, inline_calls);
   if (synchronous) IR::remove_unreachable(f);
   done();
 }

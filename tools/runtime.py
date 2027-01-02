@@ -249,6 +249,48 @@ static int load_native(lua_State*,const char*,size_t,int);
     return src
 
 
+def sort_library(src):
+    start = src.index("#define geti(L,idt,idx)")
+    end = src.index("\n", src.index("#define seti(L,idt,idx)", start))
+    access = (ROOT / "runtime/sort.c").read_text()
+    src = src[:start] + access + src[end:]
+    start = src.index("static int sort_comp (")
+    end = src.index("\n}", start) + 2
+    src = src[:start] + src[end:]
+    start = src.index("static void set2 (")
+    end = src.index("static int sort (", start)
+    body = src[start:end]
+    body = re.sub(r"\b(get|set)i\(L, 1, ", r"flua_sort_\1(L, ", body)
+    body = body.replace("lua_pop(L, ", "flua_sort_pop(L, ")
+    return src[:start] + body + src[end:]
+
+
+def string_library(src):
+    start = src.index("    while (n-- > 1) {", src.index("static int str_rep ("))
+    end = src.index("    luaL_pushresultsize(&b, totallen);", start)
+    src = (
+        src[:start]
+        + """    if (len == 1 && lsep == 0)
+      memset(p, *s, totallen);
+    else {
+      memcpy(p, s, len);
+      if (n > 1 && lsep) memcpy(p + len, sep, lsep);
+      size_t filled = len + lsep;
+      while (filled < totallen) {
+        size_t amount = totallen - filled;
+        if (amount > filled) amount = filled;
+        memcpy(p + filled, p, amount);
+        filled += amount;
+      }
+    }
+"""
+        + src[end:]
+    )
+    start = src.index("static const char *max_expand (")
+    end = src.index("static const char *start_capture (", start)
+    return src[:start] + (ROOT / "runtime/pattern.c").read_text() + src[end:]
+
+
 def expand(name):
     if (
         name in seen
@@ -302,6 +344,10 @@ static int flua_embedded(lua_State*, const char*, const char*, size_t, const cha
 #endif
   LoadS ls;""",
         )
+    if name == "ltablib.c":
+        s = sort_library(s)
+    if name == "lstrlib.c":
+        s = string_library(s)
     if name == "ldo.c":
         s = replace_once(
             s,

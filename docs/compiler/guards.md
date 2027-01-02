@@ -53,4 +53,19 @@ array element. It commits the registers only after the entire group succeeds. On
 instructions execute from the beginning of that group. Earlier loop iterations and their writes remain
 visible.
 
+## Comparisons and table sorting
+
+At `-O3`, the [bytecode emitter](../../src/aot/dispatch.cpp) inlines equality and order checks
+in functions of up to 16 instructions. This exposes constant register indices to FTLC.
+The inlined code still handles hooks and metamethods.
+
+The [runtime sort helpers](../../runtime/sort.c) keep Lua's quicksort and comparison order.
+Each access checks that the key is present in the array part of the current table. A missing
+slot, a hash key or a proxy uses the Lua API. A direct store runs Lua's GC write barrier.
+Pairs of integers or pairs of floats compare directly. Lua handles mixed types.
+It calls custom comparators normally and reads the stack and table again after each call.
+A comparator can resize the array, trigger collection or raise an error.
+
+[Sort regression cases](../../tests/mixed/sort_runtime.lua)
+
 [Direct paths](values.md) · [Profile feedback](../reports.md) · [Late loading](loads.md) · [Engineering index](../index.md)

@@ -36,4 +36,22 @@ routines and bounded storage. It never calls user callbacks. Limits also cover r
 constructed strings, speculative input paths and aggregate work. Hitting a limit selects a more general
 path.
 
+## Patterns with a Lua state
+
+For a repetition followed by a simple suffix ending in `$`, the [runtime matcher](../../runtime/pattern.c)
+computes the maximum number of bytes the suffix can consume. For instance, in `^a-.?b$`
+the suffix consumes at most two bytes. The matcher must still check the repeated bytes,
+but it can skip retries until at most two bytes remain. Greedy matching stops backtracking
+at the same boundary.
+
+Captures, bracket sets in the suffix, backreferences, frontiers, balanced matches and
+unbounded suffixes use the ordinary retry order. The matcher also keeps that order when
+the remaining recursion budget is too small to rule out a pattern complexity error.
+
+The [runtime generator](../../tools/runtime.py) retains Lua's length and overflow checks
+for `string.rep`. It fills a single repeated byte directly. For longer units, it copies
+a complete unit and separator, then doubles the filled prefix up to the exact output length.
+
+[Pattern and repetition tests](../../tests/mixed/string_runtime.lua)
+
 [Tables](loops.md) · [Stream measurements](../testing/streams.md) · [Engineering index](../index.md)
